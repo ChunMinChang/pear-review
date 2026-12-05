@@ -1,0 +1,14 @@
+**/*
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!ARCHITECTURE.md
+!ROADMAP.md
+!out/
+!out/*.js
+!resources/
+!resources/review.svg
+!resources/marketplace-icon.png
+!bin/pear-review-engine
+!bin/pear-review

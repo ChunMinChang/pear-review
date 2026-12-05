@@ -1,0 +1,26 @@
+{
+  "/repos/example/demo/pulls/7": {
+    "title": "Update parser",
+    "base": {
+      "sha": "abc1234",
+      "repo": { "clone_url": "https://github.com/example/demo.git" }
+    },
+    "head": {
+      "sha": "def1234",
+      "ref": "topic",
+      "repo": { "full_name": "contributor/demo" }
+    }
+  },
+  "/repos/example/demo/pulls/7/comments": [
+    {
+      "id": 3,
+      "user": { "login": "Ada" },
+      "path": "lib.rs",
+      "side": "RIGHT",
+      "line": 4,
+      "body": "Can we simplify this?"
+    }
+  ],
+  "/repos/example/demo/pulls/7/reviews": [],
+  "/repos/example/demo/issues/7/comments": []
+}

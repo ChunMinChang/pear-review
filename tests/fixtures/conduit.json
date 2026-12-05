@@ -1,0 +1,80 @@
+{
+  "differential.revision.search": {
+    "data": [
+      {
+        "phid": "PHID-DREV-one",
+        "fields": {
+          "title": "Update parser",
+          "repositoryPHID": "PHID-REPO-one",
+          "diffPHID": "PHID-DIFF-one"
+        }
+      }
+    ]
+  },
+  "differential.diff.search": {
+    "data": [
+      {
+        "id": 8,
+        "phid": "PHID-DIFF-one"
+      }
+    ]
+  },
+  "differential.querydiffs": {
+    "8": {
+      "sourceControlSystem": "git",
+      "sourceControlBaseRevision": "abc1234"
+    }
+  },
+  "diffusion.repository.search": {
+    "data": [
+      {
+        "attachments": {
+          "uris": {
+            "uris": [
+              {
+                "fields": {
+                  "uri": {
+                    "effective": "https://source.example/demo.git"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "transaction.search": {
+    "data": [
+      {
+        "fields": {
+          "diff": {
+            "id": 8
+          },
+          "path": "lib.rs",
+          "line": 4,
+          "length": 2
+        },
+        "comments": [
+          {
+            "phid": "PHID-XCMT-one",
+            "authorPHID": "PHID-USER-one",
+            "content": {
+              "raw": "Why these lines?"
+            },
+            "id": 12
+          }
+        ]
+      }
+    ],
+    "cursor": {
+      "after": null
+    }
+  },
+  "differential.createinline": {
+    "id": 12
+  },
+  "differential.createcomment": {
+    "id": 13
+  }
+}

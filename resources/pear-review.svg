@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="A smiling pear with plus and minus leaves">
+  <rect x="4" y="4" width="248" height="248" rx="58" fill="#173f3b"/>
+  <path d="M130 102c-1-16 0-29 9-43" fill="none" stroke="#ecc28d" stroke-width="9" stroke-linecap="round"/>
+  <path d="M124 78C92 88 65 73 58 39c33-6 61 4 66 39Z" fill="#92dfad"/>
+  <path d="M135 65c3-33 26-48 62-43-3 32-24 52-62 43Z" fill="#ffb294"/>
+  <path d="M92 48v20m-10-10h20m53-13h18" fill="none" stroke="#173f3b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M128 85c-22 0-29 16-35 37-4 15-11 22-22 36-9 11-13 23-11 36 4 25 29 41 67 41s65-15 69-41c3-16-6-31-18-45-10-11-13-20-18-34-6-19-14-30-32-30Z" fill="#e8ee9d"/>
+  <path d="M128 85c17 2 21 20 27 37 5 16 11 27 20 40 11 16 12 31 5 43-9 15-28 23-55 26-11 1-22 0-32-2 10 4 22 6 34 6 38 0 65-15 69-41 3-16-6-31-18-45-10-11-13-20-18-34-6-19-14-30-32-30Z" fill="#cbd97d"/>
+  <g fill="#173f3b"><circle cx="103" cy="169" r="6"/><circle cx="150" cy="169" r="6"/></g>
+  <path d="M117 182q10 10 20-1" fill="none" stroke="#173f3b" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

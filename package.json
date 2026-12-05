@@ -1,0 +1,454 @@
+{
+  "name": "pear-review",
+  "displayName": "Pear Review – Local Code Review with AI",
+  "description": "Review local code changes with Codex or Claude Code, discuss the diff line by line, and guide the next edit from your editor.",
+  "version": "0.1.0",
+  "license": "MPL-2.0",
+  "publisher": "pear-review",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ChunMinChang/pear-review.git"
+  },
+  "homepage": "https://github.com/ChunMinChang/pear-review#readme",
+  "bugs": {
+    "url": "https://github.com/ChunMinChang/pear-review/issues"
+  },
+  "icon": "resources/marketplace-icon.png",
+  "galleryBanner": {
+    "color": "#173F3B",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "main": "./out/extension.js",
+  "categories": [
+    "SCM Providers",
+    "AI"
+  ],
+  "keywords": [
+    "code review",
+    "pull request",
+    "git diff",
+    "AI coding agents",
+    "Codex",
+    "Claude Code",
+    "GitHub",
+    "Phabricator",
+    "Differential",
+    "inline comments",
+    "review suggestions",
+    "patch",
+    "local review"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "scripts": {
+    "build": "tsc && cargo build --release --locked",
+    "package": "npm run build && node scripts/package.mjs",
+    "test": "tsc && cargo build --locked && cargo test --locked && node --test tests/engine.test.mjs",
+    "test:codium": "node scripts/editor-test.mjs --codium",
+    "test:vscode": "node scripts/editor-test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "1.96.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.6.0",
+    "typescript": "~5.9.3"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "pear-review.attachOverviewPatch",
+        "category": "Pear Review",
+        "title": "Attach Suggested Patch to Overview…"
+      },
+      {
+        "command": "pear-review.suggestOverview",
+        "category": "Pear Review",
+        "title": "Suggest Replacement Wording…"
+      },
+      {
+        "command": "pear-review.local",
+        "category": "Pear Review",
+        "title": "Start Local Review",
+        "icon": "$(diff-added)"
+      },
+      {
+        "command": "pear-review.hosted",
+        "category": "Pear Review",
+        "title": "Open Hosted Review",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "pear-review.credential",
+        "category": "Pear Review",
+        "title": "Set Host Access Token",
+        "icon": "$(key)"
+      },
+      {
+        "command": "pear-review.reload",
+        "category": "Pear Review",
+        "title": "Reload Saved Reviews",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "pear-review.open",
+        "category": "Pear Review",
+        "title": "Open Review Item",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "pear-review.refresh",
+        "category": "Pear Review",
+        "title": "Refresh Review Snapshot",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "pear-review.round",
+        "category": "Pear Review",
+        "title": "Implement Review Round…",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "pear-review.finish",
+        "category": "Pear Review",
+        "title": "Finish Review\u2026",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "pear-review.reply",
+        "category": "Pear Review",
+        "title": "Reply to Agent",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "pear-review.copyFeedback",
+        "category": "Pear Review",
+        "title": "Copy Feedback Command",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "pear-review.terminalFeedback",
+        "category": "Pear Review",
+        "title": "Leave Private Feedback…",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "pear-review.comment",
+        "category": "Pear Review",
+        "title": "Save Comment",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "pear-review.editComment",
+        "category": "Pear Review",
+        "title": "Edit Comment",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "pear-review.deleteComment",
+        "category": "Pear Review",
+        "title": "Delete Comment",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "pear-review.updateComment",
+        "category": "Pear Review",
+        "title": "Update Comment"
+      },
+      {
+        "command": "pear-review.cancelCommentEdit",
+        "category": "Pear Review",
+        "title": "Cancel Edit"
+      },
+      {
+        "command": "pear-review.ask",
+        "category": "Pear Review",
+        "title": "Ask Agent\u2026",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "pear-review.fix",
+        "category": "Pear Review",
+        "title": "Request Fix\u2026",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "pear-review.resolve",
+        "category": "Pear Review",
+        "title": "Resolve / Reopen Thread",
+        "icon": "$(check)"
+      },
+      {
+        "command": "pear-review.reanchor",
+        "category": "Pear Review",
+        "title": "Re-anchor to Editor Selection",
+        "icon": "$(link)"
+      },
+      {
+        "command": "pear-review.suggestion",
+        "category": "Pear Review",
+        "title": "Suggestion Actions\u2026",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "pear-review.launcherPath",
+        "category": "Pear Review",
+        "title": "Copy Agent Launcher Path"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pear-review",
+          "title": "Pear Review",
+          "icon": "resources/review.svg"
+        }
+      ]
+    },
+    "views": {
+      "pear-review": [
+        {
+          "id": "pear-review.reviews",
+          "name": "Reviews"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "pear-review.reviews",
+        "contents": "[Start Local Review](command:pear-review.local)\n[Open Hosted Review](command:pear-review.hosted)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "pear-review.local",
+          "when": "view == pear-review.reviews",
+          "group": "navigation@0"
+        },
+        {
+          "command": "pear-review.hosted",
+          "when": "view == pear-review.reviews",
+          "group": "navigation@1"
+        },
+        {
+          "command": "pear-review.reload",
+          "when": "view == pear-review.reviews",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "pear-review.copyFeedback",
+          "when": "view == pear-review.reviews && viewItem =~ /^(terminalReview|terminalHostedReview)$/",
+          "group": "inline"
+        },
+        {
+          "command": "pear-review.terminalFeedback",
+          "when": "view == pear-review.reviews && viewItem == terminalThread",
+          "group": "inline"
+        },
+        {
+          "command": "pear-review.round",
+          "when": "view == pear-review.reviews && viewItem =~ /^(review|hostedReview)$/",
+          "group": "inline"
+        },
+        {
+          "command": "pear-review.refresh",
+          "when": "view == pear-review.reviews && viewItem =~ /^(review|hostedReview|terminalReview|terminalHostedReview)$/",
+          "group": "inline"
+        },
+        {
+          "command": "pear-review.finish",
+          "when": "view == pear-review.reviews && viewItem =~ /^(hostedReview|terminalHostedReview)$/",
+          "group": "inline"
+        },
+        {
+          "command": "pear-review.ask",
+          "when": "view == pear-review.reviews && viewItem == thread",
+          "group": "inline"
+        },
+        {
+          "command": "pear-review.fix",
+          "when": "view == pear-review.reviews && viewItem == thread",
+          "group": "inline"
+        },
+        {
+          "command": "pear-review.resolve",
+          "when": "view == pear-review.reviews && viewItem =~ /^(thread|terminalThread)$/",
+          "group": "inline"
+        },
+        {
+          "command": "pear-review.reanchor",
+          "when": "view == pear-review.reviews && viewItem =~ /^(thread|terminalThread)$/",
+          "group": "navigation"
+        },
+        {
+          "command": "pear-review.suggestion",
+          "when": "view == pear-review.reviews && viewItem == suggestion",
+          "group": "inline"
+        }
+      ],
+      "comments/commentThread/context": [
+        {
+          "command": "pear-review.reply",
+          "when": "commentController == pear-review && !commentIsEmpty",
+          "group": "inline@1"
+        },
+        {
+          "command": "pear-review.comment",
+          "when": "commentController =~ /^(pear-review|pear-review-terminal)$/ && !commentIsEmpty",
+          "group": "inline@2"
+        }
+      ],
+      "comments/commentThread/title": [
+        {
+          "command": "pear-review.ask",
+          "when": "commentController == pear-review && commentThread == pearReviewThread",
+          "group": "navigation"
+        },
+        {
+          "command": "pear-review.fix",
+          "when": "commentController == pear-review && commentThread == pearReviewThread",
+          "group": "navigation"
+        },
+        {
+          "command": "pear-review.resolve",
+          "when": "commentController =~ /^(pear-review|pear-review-terminal)$/ && commentThread == pearReviewThread",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        { "command": "pear-review.attachOverviewPatch", "when": "resourceScheme == pear-review-discussion" },
+        { "command": "pear-review.suggestOverview", "when": "resourceScheme == pear-review-discussion && editorHasSelection" },
+        { "command": "pear-review.editComment", "when": "false" },
+        { "command": "pear-review.deleteComment", "when": "false" },
+        { "command": "pear-review.updateComment", "when": "false" },
+        { "command": "pear-review.cancelCommentEdit", "when": "false" },
+        {
+          "command": "pear-review.copyFeedback",
+          "when": "false"
+        },
+        {
+          "command": "pear-review.terminalFeedback",
+          "when": "false"
+        },
+        {
+          "command": "pear-review.reply",
+          "when": "false"
+        },
+        {
+          "command": "pear-review.open",
+          "when": "false"
+        },
+        {
+          "command": "pear-review.refresh",
+          "when": "false"
+        },
+        {
+          "command": "pear-review.finish",
+          "when": "false"
+        },
+        {
+          "command": "pear-review.comment",
+          "when": "false"
+        },
+        {
+          "command": "pear-review.ask",
+          "when": "false"
+        },
+        {
+          "command": "pear-review.fix",
+          "when": "false"
+        },
+        {
+          "command": "pear-review.resolve",
+          "when": "false"
+        },
+        {
+          "command": "pear-review.reanchor",
+          "when": "false"
+        },
+        {
+          "command": "pear-review.suggestion",
+          "when": "false"
+        }
+      ],
+      "editor/context": [
+        { "command": "pear-review.attachOverviewPatch", "when": "resourceScheme == pear-review-discussion", "group": "navigation@2" },
+        { "command": "pear-review.suggestOverview", "when": "resourceScheme == pear-review-discussion && editorHasSelection", "group": "navigation" }
+      ],
+      "comments/comment/context": [
+        {
+          "command": "pear-review.updateComment",
+          "when": "comment == pearReviewEditable",
+          "group": "inline@1"
+        },
+        {
+          "command": "pear-review.cancelCommentEdit",
+          "when": "comment == pearReviewEditable",
+          "group": "inline@2"
+        }
+      ],
+      "comments/comment/title": [
+        {
+          "command": "pear-review.editComment",
+          "when": "comment == pearReviewEditable",
+          "group": "inline@1"
+        },
+        {
+          "command": "pear-review.deleteComment",
+          "when": "comment == pearReviewEditable",
+          "group": "inline@2"
+        },
+        {
+          "command": "pear-review.suggestion",
+          "when": "commentController =~ /^(pear-review|pear-review-terminal)$/ && comment == pearReviewSuggestion",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Pear Review",
+      "properties": {
+        "pear-review.allowClaudeSubagents": {
+          "type": "boolean",
+          "scope": "machine",
+          "default": false,
+          "description": "Allow the Claude Code Agent tool in isolated review replies, suggested fixes and review rounds."
+        },
+        "pear-review.defaultAgent": {
+          "type": "string",
+          "enum": ["codex", "claude"],
+          "default": "codex",
+          "description": "Agent for direct replies in reviews started without an agent session."
+        },
+        "pear-review.codexExecutable": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Absolute path to the Codex CLI. Leave empty to use codex on PATH."
+        },
+        "pear-review.claudeExecutable": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Absolute path to the Claude Code CLI. Leave empty to use claude on PATH."
+        }
+      }
+    }
+  },
+  "activationEvents": [
+    "onUri",
+    "onStartupFinished"
+  ]
+}
